@@ -1,88 +1,28 @@
-# Dev News Aggregator
+# Development News
 
-A simple news aggregator that pulls the latest updates in .NET, AI, and Development from multiple sources.
+A personal news reader for .NET, AI, engineering, releases and developer communities. The [source catalogue](sources.json) lists the enabled publishers. The [reference library](library.html) keeps documented incidents, risk references and engineering reading outside the news date filter.
 
-## Features
+## Run locally
 
-- Aggregates news from Hacker News (easily extensible to more sources)
-- Auto-categorizes content into .NET, AI, and Development
-- Filter by category
-- Clean, responsive design
-- Real-time updates
+Use Node.js 24 LTS or newer. From this directory:
 
-## Usage
-
-### With Backend (Recommended - No RSS limits)
-
-1. Install dependencies:
-```bash
-npm install
-```
-
-2. Start the backend server:
-```bash
+```sh
+npm ci
 npm start
 ```
 
-3. Open `index.html` in your browser
+Open <http://localhost:3000>. The server serves both the page and the feed API. Opening the HTML as a local file does not run the app. For deployment options see [DEPLOYMENT.md](DEPLOYMENT.md).
 
-The backend runs on `http://localhost:3000` and proxies RSS feeds without the 10-item limit.
+Run `npm test` for the offline tests. The browser scenario uses Edge or Chromium if available; set `CHROME_BIN` to your browser executable if it isn't detected.
 
-### Without Backend (Limited to 10 items per RSS feed)
+## Reading the feed
 
-Simply open `index.html` in your browser. RSS feeds will be limited by the free tier proxy.
+- Select topics to see articles matching any of them. Counts reflect the other active filters. Cross-posts keep their contributing publishers and topics. Recommended balances freshness, editorial weights and publisher variety.
+- AI Incidents includes dated case records from the [AI Incident Database](https://incidentdatabase.ai/apps/incidents/) and relevant news reports. The badge counts matching cards, not verified harms. Archive cards use the database case date; news cards use publication dates. The archive refreshes every six hours and covers the rolling year. Other feeds only cover their latest publisher-supplied items. Use the library for historical cases with primary sources and evidence. Release previews are hidden unless selected.
+- Articles load as sources respond. Expand **Source health and last refresh** to distinguish a quiet publisher from a failed request. A returning browser can display its previous snapshot while fetching. The server caches successful results in memory for five minutes and backs off on failures; its cache resets when it restarts. Browser storage also holds theme and read state. Refresh the page to fetch again.
 
-## Adding More Sources
+## Maintain the sources
 
-Edit `script.js` and add new sources to the `NEWS_SOURCES` array. Each source needs:
-- `name`: Display name
-- `url`: API endpoint
-- `parser`: Function to transform API response into standard format
+Edit `sources.json`. Give each entry a unique stable `id`, `name`, direct HTTPS `url`, `format` (`rss`, `hn`, `devto` or the dedicated `aiid` archive adapter), `category` and editorial `weight` (0–100). Use `limit` to cap results and `vendor: true` to label vendor coverage. RSS includes Atom. Verify the final URL returns items; upstream redirects are deliberately rejected. The two Anthropic sources use third-party mirrors. A publisher can block requests from one host even when it works elsewhere.
 
-## Extending
-
-To add more news sources, you can integrate:
-- Reddit API (r/dotnet, r/MachineLearning, r/programming)
-- Dev.to API
-- GitHub Trending
-- RSS feeds via a proxy service
-
-
-## Can You Scrape Sites?
-
-Yes and no - there are limitations:
-
-### Direct Scraping (Browser-based)
-- **CORS blocks most direct scraping** from the browser
-- Websites need to allow cross-origin requests (most don't)
-
-### Solutions:
-
-1. **Use APIs** (recommended)
-   - Hacker News API
-   - Reddit JSON API (add `.json` to any Reddit URL)
-   - Dev.to API
-   - GitHub API
-
-2. **RSS Feeds via Proxy**
-   - Use services like `rss2json.com` or `api.rss2json.com`
-   - Converts RSS feeds to JSON (bypasses CORS)
-   - Example: Microsoft .NET Blog, The Verge, etc.
-
-3. **Build a Simple Backend**
-   - Create a Node.js/Python proxy server
-   - Server fetches and parses content
-   - Your frontend calls your backend (no CORS issues)
-
-4. **Use Existing Aggregator APIs**
-   - NewsAPI.org (requires API key)
-   - Feedly API
-   - Inoreader API
-
-### Quick Start Examples
-
-Uncomment the skeletons in `script.js` to add:
-- Dev.to articles
-- Reddit posts from r/dotnet, r/MachineLearning, r/programming
-- GitHub trending repositories
-- RSS feeds via rss2json proxy
+Restart the server after changing the catalogue. `GET /api/feeds/:id` accepts only catalogue IDs and returns `data`, `refreshedAt` and `stale`. A source with no successful result returns 503 and `Retry-After`; an unknown ID returns 404. Add permanent, sourced reading to `library.html`, not to the live feed list.
