@@ -28,3 +28,13 @@ test('editorial decisions retain the independent AI voices and distinguish vendo
         assert.ok(byName.get('Simon Willison').weight > byName.get(name).weight);
     }
 });
+
+test('each requested model source is selectable under AI and news searches are labelled', () => {
+    const rows = catalogue();
+    for (const id of ['openai','gemini','deepmind','meta-ai','grok','deepseek','qwen','mistral','microsoft-mai','microsoft-phi','kimi','glm','amazon-nova','cohere-command']) {
+        const source = rows.find(s => s.id === id);
+        assert.equal(source?.category, 'ai', id);
+        if (new URL(source.url).hostname === 'news.google.com') assert.match(source.name, /Google News/);
+        else assert.equal(source.vendor, true, id);
+    }
+});
