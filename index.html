@@ -2,92 +2,50 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Development News</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📰</text></svg>">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <p>Latest updates in .NET, AI & Development</p>
-        <div class="search-container">
-            <input type="text" id="search-input" placeholder="Search articles..." />
-        </div>
-    </header>
-
-    <main>
-        <aside class="sidebar">
-            <div class="mobile-filter-toggle" id="mobile-filter-toggle">
-                <span>Filters</span>
-                <span class="mobile-filter-toggle-icon">▼</span>
-            </div>
-            
-            <div class="filter-section">
-                <h3>Category</h3>
-                <div class="filter-buttons">
-                    <button class="filter-btn active" data-category="all">All</button>
-                    <button class="filter-btn" data-category="core">Core Dev</button>
-                    <button class="filter-btn" data-category="dotnet">.NET</button>
-                    <button class="filter-btn" data-category="ai">AI</button>
-                    <button class="filter-btn" data-category="engineering">Engineering</button>
-                    <button class="filter-btn" data-category="releases">Releases</button>
-                    <button class="filter-btn" data-category="community">Community</button>
-                </div>
-            </div>
-            
-            <div class="filter-section">
-                <h3>Source</h3>
-                <select id="source-filter" class="source-select">
-                    <option value="all">All Sources</option>
-                </select>
-            </div>
-            
-            <div class="filter-section">
-                <h3>Time Range</h3>
-                <select id="date-filter" class="source-select">
-                    <option value="1">Last 24 hours</option>
-                    <option value="3">Last 3 days</option>
-                    <option value="7" selected>Last week</option>
-                    <option value="14">Last 2 weeks</option>
-                    <option value="30">Last month</option>
-                    <option value="365">Last year</option>
-                </select>
-            </div>
-            
-            <div class="filter-section">
-                <h3>Sort By</h3>
-                <select id="sort-filter" class="source-select">
-                    <option value="recommended" selected>Recommended</option>
-                    <option value="date-desc">Newest First</option>
-                    <option value="date-asc">Oldest First</option>
-                    <option value="source">By Source</option>
-                    <option value="title">By Title</option>
-                </select>
-            </div>
-
-            <div class="filter-section">
-                <h3>Read Status</h3>
-                <select id="read-filter" class="source-select">
-                    <option value="all" selected>All</option>
-                    <option value="unread">Unread</option>
-                    <option value="read">Read</option>
-                </select>
-            </div>
-            
-            <div class="filter-section">
-                <h3>Theme</h3>
-                <div class="theme-toggle" id="theme-toggle">
-                    <span>Dark Mode</span>
-                    <span class="theme-toggle-icon">🌙</span>
-                </div>
+    <main class="reader">
+        <aside class="sidebar" aria-label="News navigation and filters">
+            <h1>Development News</h1>
+            <div class="search-container"><input type="search" id="search-input" aria-label="Search articles" placeholder="Search articles..."></div>
+            <button type="button" class="mobile-filter-toggle" id="mobile-filter-toggle" aria-controls="filters" aria-expanded="true">Filters</button>
+            <div id="filters">
+                <div class="filter-section"><h3>Category</h3><div id="categories" class="filter-buttons"></div></div>
+                <div class="filter-section"><label for="source-filter">Source</label><select id="source-filter" class="source-select"><option value="all">All Sources</option></select></div>
+                <div class="filter-section"><label for="date-filter">Time range</label><select id="date-filter" class="source-select">
+                    <option value="1">Today</option><option value="3">Last 3 days</option><option value="7" selected>Last week</option><option value="14">Last 2 weeks</option><option value="30">Last month</option><option value="365">Last year</option>
+                </select></div>
+                <div class="filter-section"><label for="sort-filter">Sort by</label><select id="sort-filter" class="source-select">
+                    <option value="recommended">Recommended</option><option value="date-desc">Newest first</option><option value="date-asc">Oldest first</option><option value="source">By source</option><option value="title">By title</option>
+                </select></div>
+                <div class="filter-section"><label for="read-filter">Read status</label><select id="read-filter" class="source-select">
+                    <option value="all">All</option><option value="unread">Unread</option><option value="read">Read</option>
+                </select></div>
+                <div class="filter-section"><label><input type="checkbox" id="preview-filter"> Include release previews</label></div>
+                <div class="filter-section"><button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true">Dark mode</button></div>
+                <nav class="reader-links" aria-label="Reference library">
+                    <a href="?view=incidents">Past year in AI incidents</a>
+                    <a href="https://airisk.mit.edu/ai-incident-tracker">MIT AI Incident Tracker</a>
+                    <a href="library.html#cases">Incident cases</a>
+                    <a href="library.html#risks">Risk references</a>
+                    <a href="library.html#engineering">Engineering archives</a>
+                </nav>
+                <p id="feed-status" role="status">Loading sources…</p>
+                <details>
+                    <summary>Source health and last refresh</summary>
+                    <p>AI Incidents includes database cases by incident date and news by publication date. Counts reflect your filters, not a worldwide total.</p>
+                    <ul id="source-health"></ul>
+                </details>
             </div>
         </aside>
-
-        <div id="news-container" class="news-grid">
-            <div class="loading">Loading news...</div>
-        </div>
+        <section class="feed" aria-label="News feed">
+            <h2>News feed</h2>
+            <div id="news-container" class="news-grid"></div>
+        </section>
     </main>
-
     <script type="module" src="script.js"></script>
 </body>
 </html>
