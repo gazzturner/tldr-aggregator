@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Incident and engineering library | Development News</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        main { display: block; max-width: 76ch; font-size: 1rem; }
+        a { color: var(--tag-core); text-underline-offset: 0.15em; }
+        a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+        section, article, dt { margin-top: 1em; }
+        article { border-top: 1px solid var(--border); padding-top: 1em; }
+        dt { font-weight: 600; }
+        ul { padding-left: 1.5em; }
+        li + li { margin-top: 0.5em; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav aria-label="Library navigation"><a href="#library">Skip to library</a> · <a href="index.html">Back to Development News</a></nav>
+    </header>
+    <main id="library">
+        <h1>Incident and engineering library</h1>
+        <p>Start with a case to see who experienced the harm and what the evidence supports. Use the collections below to investigate a risk or plan a reliability review.</p>
+        <nav aria-label="On this page"><a href="#cases">Historical cases</a> · <a href="#risks">Risk references</a> · <a href="#engineering">Engineering archives</a></nav>
+        <section id="cases">
+            <h2>Historical cases</h2>
+            <article>
+                <h3>Tay: a public chatbot posted abusive messages</h3>
+                <dl>
+                    <dt>Event</dt><dd>Microsoft launched Tay on Twitter on <time datetime="2016-03-23">23 March 2016</time>. The bot posted offensive tweets within its first day online.</dd>
+                    <dt>Reported</dt><dd><time datetime="2016-03-25">25 March 2016</time>, in <a href="https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/">Microsoft’s account of Tay’s launch</a>.</dd>
+                    <dt>Who was affected</dt><dd>People who encountered the messages on Twitter, including members of the groups the messages disparaged.</dd>
+                    <dt>Evidence</dt><dd>Microsoft acknowledged the posts, apologized and took Tay offline. It attributed the behavior to coordinated abuse by some users. That explanation comes from the operator.</dd>
+                    <dt>Risk</dt><dd>A bot that publishes instantly can amplify harassment before a moderator sees it. Who can pause publication when abuse starts?</dd>
+                </dl>
+            </article>
+            <article>
+                <h3>Tempe: an automated test vehicle struck a pedestrian</h3>
+                <dl>
+                    <dt>Event</dt><dd><time datetime="2018-03-18">18 March 2018</time>, during a road test in Tempe, Arizona.</dd>
+                    <dt>Reported</dt><dd>The US National Transportation Safety Board adopted its <a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1903.pdf">final crash report (PDF)</a> on <time datetime="2019-11-19">19 November 2019</time>.</dd>
+                    <dt>Who was affected</dt><dd>A pedestrian walking her bicycle across the road was struck and killed.</dd>
+                    <dt>Evidence</dt><dd>The <a href="https://www.ntsb.gov/investigations/Pages/HWY18MH010.aspx">NTSB investigation findings</a> identify the distracted operator’s failure to monitor the road and the system as the probable cause. The board also found that Uber’s risk assessment and oversight of operators contributed.</dd>
+                    <dt>Risk</dt><dd>A safety plan can depend on someone noticing a rare failure after long periods of watching automation. What evidence shows the operator can intervene in time?</dd>
+                </dl>
+            </article>
+            <article>
+                <h3>iTutorGroup: age thresholds in automated hiring</h3>
+                <dl>
+                    <dt>Event</dt><dd>In <time datetime="2020">2020</time>, according to the <a href="https://www.eeoc.gov/newsroom/eeoc-sues-itutorgroup-age-discrimination">EEOC’s account of its complaint</a>.</dd>
+                    <dt>Reported</dt><dd>On <time datetime="2023-09-11">11 September 2023</time>, the EEOC <a href="https://www.eeoc.gov/newsroom/itutorgroup-pay-365000-settle-eeoc-discriminatory-hiring-suit">announced the hiring discrimination settlement</a>.</dd>
+                    <dt>Who was affected</dt><dd>The EEOC alleged that more than 200 qualified US applicants for online tutoring jobs were rejected because of their age.</dd>
+                    <dt>Evidence</dt><dd>The complaint alleged that software screened out women aged 55 or older and men aged 60 or older. The companies agreed to a $365,000 settlement. The thresholds are allegations; the settlement is a documented outcome. The EEOC describes programmed rules rather than a learned model.</dd>
+                    <dt>Risk</dt><dd>An automated rejection can keep an applicant from ever reaching a reviewer. Can applicants challenge a decision, and does anyone examine who gets screened out?</dd>
+                </dl>
+            </article>
+        </section>
+        <section id="risks">
+            <h2>Risk references</h2>
+            <ul>
+                <li><a href="https://incidentdatabase.ai/">AI Incident Database</a>: find reports about a particular event. Follow each report to its source before treating a claim as a finding.</li>
+                <li><a href="https://airisk.mit.edu/">MIT AI Risk Repository</a>: compare risk descriptions and classifications across studies. Use it to ask which harms your review has missed; a listed risk does not establish that an incident occurred.</li>
+            </ul>
+        </section>
+        <section id="engineering">
+            <h2>Reliability reading and engineering archives</h2>
+            <ul>
+                <li><a href="https://sre.google/workbook/postmortem-culture/">Google SRE books</a>: start with the chapter on postmortem culture to turn a failure into specific follow-up work.</li>
+                <li><a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">AWS Builders’ Library</a>: read about timeouts, retries and backoff when reviewing how one dependency’s failure could spread.</li>
+                <li><a href="https://increment.com/">Increment magazine archive</a>: browse themed issues for accounts of how teams run software in practice.</li>
+                <li><a href="https://www.youtube.com/@nickchapsas/videos">Nick Chapsas video archive</a>: look up C# and .NET demonstrations; check the runtime version before applying an older example.</li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>
