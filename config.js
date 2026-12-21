@@ -1,6 +1,3 @@
-// Configuration for API endpoint
-const API_BASE_URL = window.location.hostname === 'localhost' 
-    ? 'http://localhost:3000'
-    : 'https://tldr-aggregator-api.onrender.com'; // Replace with your Render URL
-
-export default API_BASE_URL;
+export const PRODUCTION_API = 'https://tldr-aggregator-api.onrender.com';
+export const apiBaseFor = hostname => hostname.endsWith('.github.io') ? PRODUCTION_API : '';
+export default apiBaseFor(window.location.hostname);
